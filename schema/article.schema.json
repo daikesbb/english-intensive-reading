@@ -1,0 +1,584 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "English intensive-reading article source",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "level",
+    "paragraphs",
+    "sentences",
+    "vocab",
+    "phrases",
+    "passage"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "enum": [
+        1,
+        2
+      ],
+      "description": "2 = strict option rules (translation and vocabulary required)"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    },
+    "level": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "reading",
+        "seven-choose-five",
+        "cloze",
+        "bank",
+        "grammar"
+      ]
+    },
+    "articleLabel": {
+      "type": "string"
+    },
+    "paper": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "name",
+        "license"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "paragraphs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "body",
+              "heading"
+            ]
+          }
+        }
+      }
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "afterParagraph",
+          "headers",
+          "rows"
+        ],
+        "properties": {
+          "afterParagraph": {
+            "type": "string"
+          },
+          "headers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "sentences": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "paragraphId",
+          "text",
+          "translation",
+          "skeleton"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "paragraphId": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "translation": {
+            "type": "string"
+          },
+          "literal": {
+            "type": "string"
+          },
+          "skeleton": {
+            "type": "string"
+          },
+          "components": {
+            "type": "array"
+          },
+          "grammar": {
+            "type": "array"
+          },
+          "layers": {
+            "type": "array"
+          },
+          "tips": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "vocab": {
+      "type": "object"
+    },
+    "senseOverrides": {
+      "type": "array"
+    },
+    "phrases": {
+      "type": "object"
+    },
+    "passage": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "object",
+          "required": [
+            "mainIdea",
+            "coreContent",
+            "attitude",
+            "conclusion"
+          ],
+          "properties": {
+            "mainIdea": {
+              "type": "string"
+            },
+            "coreContent": {
+              "type": "string"
+            },
+            "attitude": {
+              "type": "string"
+            },
+            "conclusion": {
+              "type": "string"
+            }
+          }
+        },
+        "structure": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "paragraphs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "paragraphId": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              },
+              "logic": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "difficulties": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "title",
+              "body"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "body": {
+                "type": "string"
+              },
+              "paragraphId": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "number"
+        ],
+        "properties": {
+          "number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "stem": {
+            "type": "string"
+          },
+          "stemTranslation": {
+            "type": "string",
+            "description": "题干整句中文翻译（schemaVersion 3 必填）"
+          },
+          "stemPhrases": {
+            "type": "array",
+            "description": "题干里可点的固定短语，结构同选项 phrases",
+            "items": {
+              "type": "object",
+              "required": [
+                "display",
+                "parts",
+                "meaning"
+              ],
+              "properties": {
+                "display": {
+                  "type": "string"
+                },
+                "parts": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "meaning": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "hint": {
+            "type": "string"
+          },
+          "answerZh": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "text"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Z]$"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "translation": {
+                  "type": "string"
+                },
+                "phrases": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "display",
+                      "parts",
+                      "meaning"
+                    ],
+                    "properties": {
+                      "display": {
+                        "type": "string"
+                      },
+                      "kind": {
+                        "type": "string"
+                      },
+                      "parts": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "meaning": {
+                        "type": "string"
+                      },
+                      "structure": {
+                        "type": "string"
+                      },
+                      "usage": {
+                        "type": "string"
+                      },
+                      "examples": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "en",
+                            "zh"
+                          ],
+                          "properties": {
+                            "en": {
+                              "type": "string"
+                            },
+                            "zh": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "answer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "answerNote": {
+            "type": "string"
+          },
+          "answerSource": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "reasons": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "quote": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "figures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "afterParagraph",
+          "file",
+          "alt"
+        ],
+        "properties": {
+          "afterParagraph": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string"
+          },
+          "alt": {
+            "type": "string"
+          },
+          "caption": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "gaps": {
+      "type": "object",
+      "properties": {
+        "answersAvailable": {
+          "type": "boolean"
+        },
+        "answerSource": {
+          "type": "string"
+        },
+        "blanks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "number"
+            ],
+            "properties": {
+              "number": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "answer": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "why": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "text",
+              "translation"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Z]$"
+              },
+              "text": {
+                "type": "string"
+              },
+              "translation": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "sevenChooseFive": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "answersAvailable": {
+          "type": "boolean"
+        },
+        "answerSource": {
+          "type": "string"
+        },
+        "blanks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "number"
+            ],
+            "properties": {
+              "number": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "answer": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "why": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "text",
+              "translation"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-G]$"
+              },
+              "text": {
+                "type": "string"
+              },
+              "translation": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

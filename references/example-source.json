@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 3,
+  "id": "example-a",
+  "title": "A Short Example",
+  "subtitle": "Demo · reading A",
+  "articleLabel": "A",
+  "level": "高三 / 四六级",
+  "kind": "reading",
+  "source": {
+    "name": "Example text",
+    "license": "Public domain",
+    "note": "Replace with the real paper and page numbers."
+  },
+  "intro": "Minimal schemaVersion 3 example: meanings only, translated and clickable stem/options, answers in one block.",
+  "paragraphs": [
+    { "id": "p1", "text": "The cat sat on the mat. A cat can nap." }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "paragraphId": "p1",
+      "text": "The cat sat on the mat.",
+      "translation": "猫坐在垫子上。",
+      "skeleton": "The cat sat",
+      "components": [
+        { "role": "主语", "parts": ["The cat"], "type": "subject" },
+        { "role": "谓语", "parts": ["sat"], "type": "predicate" },
+        { "role": "地点状语", "parts": ["on the mat"], "type": "adverbial" }
+      ],
+      "grammar": [
+        { "title": "一般过去时", "explain": "sat 是 sit 的过去式。" }
+      ],
+      "tips": ["on the mat 是地点状语。"]
+    },
+    {
+      "id": "s2",
+      "paragraphId": "p1",
+      "text": "A cat can nap.",
+      "translation": "猫可以打盹。",
+      "skeleton": "A cat can nap",
+      "components": [
+        { "role": "主语", "parts": ["A cat"], "type": "subject" },
+        { "role": "谓语", "parts": ["can nap"], "type": "predicate" }
+      ],
+      "grammar": [
+        { "title": "情态动词 can", "explain": "后接动词原形，表示能力。" }
+      ]
+    }
+  ],
+  "vocab": {
+    "the": { "lemma": "the", "ipa": "/ðə/", "pos": [{ "pos": "art.", "senses": [
+      { "id": "the-1", "zh": "这个（特指）", "context": true },
+      { "id": "the-2", "zh": "用于独一无二的事物" }
+    ] }] },
+    "a": { "lemma": "a", "ipa": "/ə/", "pos": [{ "pos": "art.", "senses": [
+      { "id": "a-1", "zh": "一个", "context": true }
+    ] }] },
+    "cat": { "lemma": "cat", "ipa": "/kæt/", "pos": [{ "pos": "n.", "senses": [
+      { "id": "cat-1", "zh": "猫", "context": true, "en": "The cat is sleeping.", "enZh": "猫在睡觉。" },
+      { "id": "cat-2", "zh": "猫科动物" },
+      { "id": "cat-3", "zh": "（口语）家伙" }
+    ] }], "inflections": [{ "form": "cats", "label": "复数" }] },
+    "sit": { "lemma": "sit", "ipa": "/sɪt/", "pos": [{ "pos": "v.", "senses": [
+      { "id": "sit-1", "zh": "坐（过去式 sat）", "context": true },
+      { "id": "sit-2", "zh": "位于" },
+      { "id": "sit-3", "zh": "开会" }
+    ] }], "inflections": [{ "form": "sat", "label": "过去式" }, { "form": "sits", "label": "第三人称单数" }],
+      "collocations": [
+        { "text": "sit on", "zh": "坐在……上" },
+        { "text": "sit up", "zh": "坐直；熬夜" },
+        { "text": "sit back", "zh": "靠坐；旁观" },
+        { "text": "sit down", "zh": "坐下" },
+        { "text": "sit still", "zh": "坐着不动" },
+        { "text": "sit through", "zh": "耐着性子看完" }
+      ] },
+    "on": { "lemma": "on", "ipa": "/ɒn/", "pos": [{ "pos": "prep.", "senses": [
+      { "id": "on-1", "zh": "在……上", "context": true }
+    ] }] },
+    "mat": { "lemma": "mat", "ipa": "/mæt/", "pos": [{ "pos": "n.", "senses": [
+      { "id": "mat-1", "zh": "垫子", "context": true },
+      { "id": "mat-2", "zh": "（体育）垫" }
+    ] }], "inflections": [{ "form": "mats", "label": "复数" }] },
+    "can": { "lemma": "can", "ipa": "/kən/", "pos": [{ "pos": "modal v.", "senses": [
+      { "id": "can-1", "zh": "能够", "context": true },
+      { "id": "can-2", "zh": "可以（许可）" }
+    ] }] },
+    "nap": { "lemma": "nap", "ipa": "/næp/", "pos": [{ "pos": "v.", "senses": [
+      { "id": "nap-1", "zh": "打盹", "context": true },
+      { "id": "nap-2", "zh": "（名词）小睡" }
+    ] }] },
+    "where": { "lemma": "where", "ipa": "/weə/", "pos": [{ "pos": "adv.", "senses": [
+      { "id": "where-1", "zh": "在哪里", "context": true }
+    ] }] },
+    "be": { "lemma": "be", "ipa": "/biː/", "pos": [{ "pos": "v.", "senses": [
+      { "id": "be-1", "zh": "是（此处为 is）", "context": true }
+    ] }], "inflections": [{ "form": "is", "label": "第三人称单数" }] },
+    "under": { "lemma": "under", "ipa": "/ˈʌndə/", "pos": [{ "pos": "prep.", "senses": [
+      { "id": "under-1", "zh": "在……下面", "context": true }
+    ] }] },
+    "bed": { "lemma": "bed", "ipa": "/bed/", "pos": [{ "pos": "n.", "senses": [
+      { "id": "bed-1", "zh": "床", "context": true }
+    ] }] }
+  },
+  "phrases": {
+    "on-the-mat": {
+      "display": "on the mat",
+      "kind": "collocation",
+      "contextMeaning": "在垫子上",
+      "examples": [
+        { "en": "The cat is sleeping on the mat.", "zh": "猫正在垫子上睡觉。" }
+      ],
+      "extensions": [
+        { "text": "on the floor", "zh": "在地板上" },
+        { "text": "on the desk", "zh": "在书桌上" }
+      ],
+      "occurrences": [
+        { "sentenceId": "s1", "parts": ["on the mat"] }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "number": 1,
+      "stem": "Where is the cat?",
+      "stemTranslation": "猫在哪里？",
+      "stemPhrases": [
+        { "display": "the cat", "parts": ["the cat"], "meaning": "这只猫" }
+      ],
+      "options": [
+        { "id": "A", "text": "On the mat.", "translation": "在垫子上。" },
+        { "id": "B", "text": "Under the bed.", "translation": "在床底下。" }
+      ],
+      "answer": null,
+      "answerNote": "原卷未附标准答案，待核实"
+    }
+  ],
+  "passage": {
+    "summary": {
+      "mainIdea": "猫在垫子上打盹",
+      "coreContent": "一只猫坐在垫子上，可以打盹。",
+      "attitude": "平静客观",
+      "conclusion": "极简示例，仅演示格式。"
+    },
+    "structure": [
+      { "title": "场景", "paragraphs": ["p1"], "summary": "猫在垫子上，随后打盹。" }
+    ],
+    "difficulties": [
+      { "title": "过去式与情态动词", "body": "sat 是过去式，can 后接动词原形。", "paragraphId": "p1" }
+    ]
+  }
+}

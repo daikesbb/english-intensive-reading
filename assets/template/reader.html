@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="generator" content="English Intensive Reading Skill">
+<title>{{DOC_TITLE}}</title>
+<style>
+{{APP_CSS}}
+</style>
+</head>
+<body class="mode-phrase">
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" focusable="false"><path d="M8 24c0-8 6-14 16-15 .5 9-5 15-14 15" fill="#f8f6f0"/><path d="M8 24 17 15" fill="none" stroke="#3d5a47" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </span>
+      <div class="brand-text">
+        <strong id="docTitle">英语精读</strong>
+        <span id="docMeta"></span>
+      </div>
+    </div>
+    <div class="controls">
+      <label class="ctl article-ctl" id="articleCtl"><span class="ctl-label">篇目</span>
+        <select id="articleSelect" aria-label="选择篇目"></select>
+      </label>
+      <div class="modes mode-seg" role="group" aria-label="阅读模式">
+        <button type="button" data-mode="pure">纯净</button>
+        <button type="button" data-mode="phrase" aria-pressed="true">短语</button>
+        <button type="button" data-mode="syntax">句法</button>
+      </div>
+      <button type="button" class="toggle" id="transBtn" aria-pressed="false">中英对照</button>
+      <button type="button" class="toggle" id="variantBtn" aria-pressed="false" style="display:none">还原版</button>
+      <button type="button" class="toggle" id="passageBtn">篇章分析</button>
+      <div class="search-ctl">
+        <input type="search" id="dictSearch" placeholder="查词 / 中文反查" aria-label="查词或中文反查" autocomplete="off">
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main class="reader">
+      <div class="article-head">
+        <p class="eyebrow" id="eyebrow">英语精读</p>
+        <h1 id="articleTitle"></h1>
+        <p class="article-sub" id="articleSub"></p>
+        <div class="meta" id="articleMeta"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+
+      <div class="notice" id="notice" style="display:none"></div>
+
+      <article id="articleBody" aria-label="英文原文"></article>
+
+      <section class="questions-section" id="questionsSection" style="display:none"></section>
+
+      <section class="options-section" id="optionsSection" style="display:none"></section>
+
+      <section class="passage" id="passageSection" style="display:none"></section>
+
+      <footer class="article-foot" id="articleFoot"></footer>
+    </main>
+
+    <aside class="panel" id="panel" aria-label="精读解析面板" aria-live="polite">
+      <div class="panel-head">
+        <button type="button" class="panel-btn" id="panelBack" aria-label="返回上一级" title="返回上一级" disabled>‹</button>
+        <div class="crumbs" id="crumbs">精读助手</div>
+        <button type="button" class="panel-btn" id="panelClose" aria-label="关闭解析面板" title="关闭">×</button>
+      </div>
+      <div class="panel-body" id="panelBody"></div>
+    </aside>
+  </div>
+</div>
+
+<noscript><p class="no-js">本页需要启用 JavaScript 才能使用交互式精读功能。原文仍可直接阅读。</p></noscript>
+
+<script id="article-data" type="application/json">{{ARTICLE_JSON}}</script>
+<script id="dict-data" type="application/json">{{DICT_JSON}}</script>
+<script>
+{{APP_JS}}
+</script>
+</body>
+</html>
